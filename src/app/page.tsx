@@ -1,9 +1,6 @@
 import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
-import Services from "@/components/Services";
-import LiveBuild from "@/components/LiveBuild";
-import Work from "@/components/Work";
+import Tour from "@/components/Tour";
+import Windows from "@/components/Windows";
 import Process from "@/components/Process";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -14,11 +11,8 @@ export default function Home() {
     <>
       <Header />
       <main>
-        <Hero />
-        <Marquee />
-        <Services />
-        <LiveBuild />
-        <Work />
+        <Tour />
+        <Windows />
         <Process />
         <Contact />
       </main>

@@ -10,7 +10,7 @@ export default function CopyButton({ text }: { text: string }) {
       () => setLabel("Copy failed, select the address"),
     );
   return (
-    <button className="btn" type="button" onClick={copy}>
+    <button className="btn line" type="button" onClick={copy}>
       {label}
     </button>
   );

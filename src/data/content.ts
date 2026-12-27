@@ -1,4 +1,5 @@
 // All the text on the site lives here, so you can edit it without touching components.
+// (The words inside the sample product screens are drawn in src/tour/screens.ts.)
 
 export const site = {
   name: "RestoCraft",
@@ -7,23 +8,138 @@ export const site = {
   tagline: "Custom websites, apps and systems",
 };
 
-export const marquee = [
-  "Websites",
-  "Booking systems",
-  "Restaurant ordering",
-  "Clinic software",
-  "Dashboards",
-  "Online stores",
-  "Motion & 3D",
-  "Admin panels",
-];
+export const hero = {
+  title: "Come in. We’ll show you what we build.",
+  text: "RestoCraft is a small team of developers and designers. We make websites, ordering and booking systems, shops and dashboards around how your business runs.",
+  hint: "Scroll to follow Pip inside",
+};
 
-export const services: [title: string, text: string][] = [
-  ["Websites", "Fast, hand-built sites that look like your brand and load in a blink on any phone."],
-  ["Booking & ordering", "Tables, appointments, deliveries. Systems that take bookings while you sleep."],
-  ["Web apps & dashboards", "Tools your team uses every day, built around your real workflow."],
-  ["Motion & 3D", "Interactive scenes and animation that make people stop scrolling."],
-  ["Care after launch", "Hosting, updates and fixes, so your product keeps working as you grow."],
+export type RoomId = "web" | "food" | "clinic" | "store" | "data" | "motion";
+
+export type Room = {
+  id: RoomId;
+  /** Short name for the room bar and the door signs. */
+  nav: string;
+  title: string;
+  /** Name of the sample client whose product plays on the board. */
+  client: string;
+  /** One line for the window wall under the tour. */
+  summary: string;
+  tags: string[];
+  /** The three parts of each film: in the studio, the product, handed over. */
+  acts: [studio: string, product: string, delivered: string];
+  /** Paint: wall, darker trim, light accent, floor. White text sits on `wall`. */
+  wall: string;
+  trim: string;
+  pop: string;
+  floor: string;
+};
+
+export const actNames = ["In the studio", "The product", "Handed over"] as const;
+
+export const rooms: Room[] = [
+  {
+    id: "web",
+    nav: "Websites",
+    title: "Websites people remember",
+    client: "Norrvik",
+    summary: "A cabin hotel site where the sky runs from dawn to northern lights as guests scroll.",
+    tags: ["Website", "Room booking"],
+    acts: [
+      "Layout, type and motion get worked out together, piece by piece.",
+      "Norrvik, a cabin hotel. The sky runs from dawn to northern lights as guests scroll.",
+      "Live on the client’s own domain, quick on any phone and easy to edit.",
+    ],
+    wall: "#2453c4",
+    trim: "#183a92",
+    pop: "#a9c8ff",
+    floor: "#dfe7f5",
+  },
+  {
+    id: "food",
+    nav: "Restaurants",
+    title: "Ordering for busy restaurants",
+    client: "Spice House",
+    summary: "Guests order at the table and the ticket lands in the kitchen straight away.",
+    tags: ["Ordering", "Kitchen screen"],
+    acts: [
+      "We map the rush first: who orders, who cooks, who carries.",
+      "Spice House. Guests order at the table and the ticket lands in the kitchen straight away.",
+      "Set up before service, staff trained, and the owner edits the menu without calling us.",
+    ],
+    wall: "#c93a22",
+    trim: "#8f2413",
+    pop: "#ffc79a",
+    floor: "#f6e3d2",
+  },
+  {
+    id: "clinic",
+    nav: "Clinics",
+    title: "Booking for doctors and clinics",
+    client: "Marlow Clinic",
+    summary: "One calm calendar for every doctor. Move a visit and the patient hears about it.",
+    tags: ["Booking", "Reminders"],
+    acts: [
+      "Doctors’ hours, rooms and reminders become one clear week.",
+      "Marlow Clinic. Drag a visit to a new time and the patient hears about it.",
+      "Front desk and doctors share the same calendar from the first morning.",
+    ],
+    wall: "#0c7569",
+    trim: "#075047",
+    pop: "#a4ecd9",
+    floor: "#dcefe9",
+  },
+  {
+    id: "store",
+    nav: "Shops",
+    title: "Online shops with character",
+    client: "Wobble",
+    summary: "Pick a glaze and the whole shop changes colour with the vase.",
+    tags: ["Online store", "Checkout"],
+    acts: [
+      "The shop is designed around the thing you sell, not around a theme.",
+      "Wobble sells crooked vases. Pick a glaze and the whole shop changes colour with it.",
+      "Payments, stock and shipping connected and tested before opening day.",
+    ],
+    wall: "#c22f66",
+    trim: "#8a1c45",
+    pop: "#ffc2d6",
+    floor: "#f8dfe7",
+  },
+  {
+    id: "data",
+    nav: "Dashboards",
+    title: "Dashboards your team opens daily",
+    client: "Tidewater",
+    summary: "A freight line’s ships, loads and delays on one live map.",
+    tags: ["Web app", "Live data"],
+    acts: [
+      "We sit with the people who will use it and cut what they never look at.",
+      "Tidewater, a freight line. Ships, loads and delays on one live map.",
+      "Connected to the tools the team already has, with a login for each role.",
+    ],
+    wall: "#9a5410",
+    trim: "#683606",
+    pop: "#ffd9a0",
+    floor: "#f3e6d3",
+  },
+  {
+    id: "motion",
+    nav: "Motion & 3D",
+    title: "Motion and 3D that stops the scroll",
+    client: "Swarm",
+    summary: "Two thousand dots that turn from one shape into the next.",
+    tags: ["3D", "Animation"],
+    acts: [
+      "We sketch in movement, then make it run smoothly on real phones.",
+      "Swarm. Two thousand dots that turn from one shape into the next.",
+      "Dropped into a launch page, a shop or a lobby screen. This corridor is one too.",
+    ],
+    wall: "#23242e",
+    trim: "#12131a",
+    pop: "#ffd02e",
+    floor: "#3a3c49",
+  },
 ];
 
 export const steps: [title: string, text: string][] = [
@@ -32,49 +148,4 @@ export const steps: [title: string, text: string][] = [
   ["Build", "Weekly releases you can open and test yourself."],
   ["Launch", "We go live, train your team and watch closely."],
   ["Look after", "Updates, fixes and new features when you need them."],
-];
-
-// [step it unlocks in the preview, line of code typed]
-export const buildLines: [step: number, code: string][] = [
-  [1, "<nav>RestoCraft</nav>"],
-  [2, "<h1>Software made to measure</h1>"],
-  [3, ".hero { background: #ff5a1f }"],
-  [4, "<button>Start a project</button>"],
-  [5, "projects.map(card)   // 3 cases"],
-  [6, "animate(cards).stagger(80)"],
-  [7, 'deploy("restocraft.com")   // ✓'],
-];
-
-export type Project = {
-  demo: "restaurant" | "clinic" | "dashboard" | "you";
-  title: string;
-  text: string;
-  tags: string[];
-};
-
-export const projects: Project[] = [
-  {
-    demo: "restaurant",
-    title: "Restaurant ordering system",
-    text: "Guests order from their phone, and the order shows up on the kitchen screen at once. The owner edits the menu without calling us.",
-    tags: ["Web app", "Ordering", "Admin panel"],
-  },
-  {
-    demo: "clinic",
-    title: "Clinic booking for doctors",
-    text: "Patients pick a free slot online, doctors see their day at a glance, and reminders go out without anyone at the front desk lifting a finger.",
-    tags: ["Booking", "Scheduling", "Patient records"],
-  },
-  {
-    demo: "dashboard",
-    title: "Business dashboards",
-    text: "Sales, bookings and stock in one place, updating as they happen, so owners decide from numbers instead of guesses.",
-    tags: ["Dashboard", "Reports", "Integrations"],
-  },
-  {
-    demo: "you",
-    title: "What's next?",
-    text: "Online stores, portfolios, internal tools, landing pages with motion and 3D. Tell us the problem and we'll shape the solution.",
-    tags: ["Anything custom"],
-  },
 ];

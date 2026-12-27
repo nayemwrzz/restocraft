@@ -30,10 +30,10 @@ export default function Process() {
   const pct = `${p * 100}%`;
 
   return (
-    <section id="process">
+    <section className="process" id="process">
       <div className="w">
-        <h2 className="rv">How we work</h2>
-        <p className="lead rv">Short loops, real conversations, and you see progress every week.</p>
+        <h2>How we work</h2>
+        <p className="lead">Short loops, real conversations, and something new to open every week.</p>
         <div className="proc" ref={ref}>
           <div className="track">
             <i style={vertical ? { width: "100%", height: pct } : { width: pct, height: "100%" }} />
